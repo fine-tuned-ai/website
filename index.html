@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="finetuned · Learn AI by doing. A new AI experiment every Saturday for curious students in Class 5–10, and the parents and teachers who guide them. No coding needed." />
+    <meta name="theme-color" content="#FF6B1A" />
+    <meta property="og:title" content="finetuned · Learn AI by doing" />
+    <meta property="og:description" content="A new AI experiment every Saturday. For Class 5–10. No coding needed." />
+    <title>finetuned · Learn AI by doing</title>
+    <script>
+      // Set the theme before first paint so there is no flash of the wrong mode.
+      ;(function () {
+        try {
+          var saved = localStorage.getItem('ft-theme')
+          var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches
+          document.documentElement.dataset.theme = dark ? 'dark' : 'light'
+        } catch (e) {
+          document.documentElement.dataset.theme = 'light'
+        }
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

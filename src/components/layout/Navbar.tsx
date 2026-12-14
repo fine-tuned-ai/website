@@ -1,0 +1,203 @@
+import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'framer-motion'
+import { useEffect, useRef, useState } from 'react'
+import { Link, NavLink, useLocation } from 'react-router-dom'
+import { latestEpisodes } from '../../data/episodes'
+import { seasons } from '../../data/seasons'
+import { useTheme } from '../../theme/ThemeProvider'
+import { Logo } from '../brand/Logo'
+import { ArrowRight, Cross, Menu, Play } from '../ui/icons'
+import { navLinks } from './nav'
+import { ThemeToggle } from './ThemeToggle'
+
+export function Navbar() {
+  const [open, setOpen] = useState(false)
+  const [hidden, setHidden] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+  const { scrollY } = useScroll()
+  const last = useRef(0)
+  const location = useLocation()
+  const { theme } = useTheme()
+  const latest = latestEpisodes(1)[0]
+
+  // Hide on scroll down, show on scroll up.
+  useMotionValueEvent(scrollY, 'change', (y) => {
+    const prev = last.current
+    last.current = y
+    setScrolled(y > 12)
+    if (open) return
+    if (y > 160 && y > prev + 4) setHidden(true)
+    else if (y < prev - 4 || y < 160) setHidden(false)
+  })
+
+  // Close the menu on navigation.
+  useEffect(() => {
+    setOpen(false)
+    setHidden(false)
+  }, [location.pathname])
+
+  // Lock page scroll while the menu is open, close on Escape.
+  useEffect(() => {
+    if (!open) return
+    const prev = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false)
+    window.addEventListener('keydown', onKey)
+    return () => {
+      document.body.style.overflow = prev
+      window.removeEventListener('keydown', onKey)
+    }
+  }, [open])
+
+  // Close the overlay if the viewport grows past the collapse breakpoint.
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 1024px)')
+    const onChange = () => mq.matches && setOpen(false)
+    mq.addEventListener('change', onChange)
+    return () => mq.removeEventListener('change', onChange)
+  }, [])
+
+  return (
+    <>
+      <a href="#main" className="sr-only z-[100] rounded-xl bg-orange px-4 py-2 font-extrabold text-night focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
+        Skip to content
+      </a>
+      <motion.header
+        className="fixed inset-x-0 top-0 z-50 pt-[max(0.75rem,env(safe-area-inset-top))]"
+        animate={{ y: hidden ? '-120%' : '0%' }}
+        transition={{ type: 'spring', stiffness: 380, damping: 36 }}
+      >
+        <div className="container-ft">
+          <nav
+            aria-label="Main"
+            className="flex h-[64px] items-center justify-between gap-3 rounded-[20px] border-2 border-line bg-surface pl-4 pr-2.5 sm:h-[70px] sm:pl-5 sm:pr-3"
+            style={{ boxShadow: scrolled || open ? '0 6px 0 var(--depth)' : '0 6px 0 rgba(29,27,58,0.18)' }}
+          >
+            <Link to="/" className="shrink-0 rounded-xl" aria-label="finetuned home">
+              <Logo tone={theme === 'dark' ? 'night' : 'light'} height={34} className="hidden min-[380px]:inline-flex" />
+              <Logo tone={theme === 'dark' ? 'night' : 'light'} height={30} className="min-[380px]:hidden" />
+            </Link>
+
+            <ul className="hidden items-center gap-1 lg:flex">
+              {navLinks.map((l) => (
+                <li key={l.to}>
+                  <NavLink to={l.to} className="relative block rounded-xl px-3.5 py-2 text-[1.02rem] font-extrabold xl:px-4">
+                    {({ isActive }) => (
+                      <>
+                        {isActive && (
+                          <motion.span
+                            layoutId="nav-pill"
+                            className="absolute inset-0 rounded-xl bg-orange"
+                            style={{ boxShadow: '0 4px 0 #D9530A' }}
+                            transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                          />
+                        )}
+                        <span className={`relative transition-colors ${isActive ? 'text-night' : 'text-ink hover:text-accent-text'}`}>{l.label}</span>
+                      </>
+                    )}
+                  </NavLink>
+                </li>
+              ))}
+            </ul>
+
+            <div className="flex items-center gap-2 sm:gap-2.5">
+              <ThemeToggle />
+              <Link to={`/episodes/${latest.ep}`} className="btn btn-sm hidden sm:inline-flex">
+                <Play size={16} /> Watch Ep {latest.ep}
+              </Link>
+              <button
+                type="button"
+                onClick={() => setOpen((v) => !v)}
+                className="grid size-11 place-items-center rounded-[14px] bg-night text-white active:translate-y-[2px] lg:hidden dark:bg-cream dark:text-night"
+                style={{ boxShadow: `0 4px 0 ${theme === 'dark' ? '#CDBBA8' : '#0F0D22'}` }}
+                aria-expanded={open}
+                aria-controls="mobile-menu"
+                aria-label={open ? 'Close menu' : 'Open menu'}
+              >
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.span
+                    key={open ? 'x' : 'm'}
+                    initial={{ rotate: -90, scale: 0.5, opacity: 0 }}
+                    animate={{ rotate: 0, scale: 1, opacity: 1 }}
+                    exit={{ rotate: 90, scale: 0.5, opacity: 0 }}
+                    transition={{ duration: 0.18 }}
+                  >
+                    {open ? <Cross size={22} /> : <Menu size={22} />}
+                  </motion.span>
+                </AnimatePresence>
+              </button>
+            </div>
+          </nav>
+        </div>
+      </motion.header>
+
+      <AnimatePresence>{open && <MobileMenu onClose={() => setOpen(false)} latestEp={latest.ep} />}</AnimatePresence>
+    </>
+  )
+}
+
+function MobileMenu({ onClose, latestEp }: { onClose: () => void; latestEp: number }) {
+  const panel = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    panel.current?.querySelector<HTMLElement>('a')?.focus()
+  }, [])
+  return (
+    <motion.div
+      id="mobile-menu"
+      ref={panel}
+      role="dialog"
+      aria-modal="true"
+      aria-label="Menu"
+      className="fixed inset-0 z-40 flex flex-col overflow-y-auto bg-orange text-white lg:hidden"
+      initial={{ clipPath: 'circle(0% at calc(100% - 3rem) 3rem)' }}
+      animate={{ clipPath: 'circle(150% at calc(100% - 3rem) 3rem)' }}
+      exit={{ clipPath: 'circle(0% at calc(100% - 3rem) 3rem)', transition: { duration: 0.32, ease: [0.64, 0, 0.78, 0] } }}
+      transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+    >
+      <div className="container-ft flex min-h-full flex-1 flex-col pb-[max(2rem,env(safe-area-inset-bottom))] pt-[calc(64px+2.5rem)] sm:pt-[calc(70px+3rem)] landscape:max-lg:pt-[calc(64px+1.5rem)]">
+        <ul className="grid gap-1 landscape:max-lg:grid-cols-2 landscape:max-lg:gap-x-8">
+          {[{ to: '/', label: 'Home' }, ...navLinks].map((l, i) => (
+            <motion.li
+              key={l.to}
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 10 }}
+              transition={{ delay: 0.12 + i * 0.05, type: 'spring', stiffness: 220, damping: 20 }}
+            >
+              <NavLink
+                to={l.to}
+                end={l.to === '/'}
+                onClick={onClose}
+                className={({ isActive }) =>
+                  `group flex items-center justify-between rounded-2xl px-2 py-2 font-display text-[clamp(2rem,9vw,3.25rem)] font-bold leading-[1.1] text-raised landscape:max-lg:text-[1.9rem] ${
+                    isActive ? 'text-night [text-shadow:none]' : ''
+                  }`
+                }
+              >
+                {l.label}
+                <ArrowRight size={30} className="opacity-0 transition-all duration-300 group-hover:translate-x-1 group-hover:opacity-100 group-focus-visible:opacity-100" />
+              </NavLink>
+            </motion.li>
+          ))}
+        </ul>
+
+        <motion.div
+          className="mt-auto pt-10"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0 }}
+          transition={{ delay: 0.5 }}
+        >
+          <div className="mb-6 flex gap-2" aria-hidden>
+            {seasons.map((s) => (
+              <span key={s.n} className="h-3 flex-1 rounded-full" style={{ background: s.n === 1 ? '#fff' : s.color, boxShadow: `0 3px 0 ${s.n === 1 ? '#D9530A' : s.depth}` }} />
+            ))}
+          </div>
+          <p className="mb-4 font-extrabold text-night">A new AI experiment every Saturday.</p>
+          <Link to={`/episodes/${latestEp}`} onClick={onClose} className="btn btn-night btn-lg w-full sm:w-auto">
+            <Play size={18} /> Watch the latest episode
+          </Link>
+        </motion.div>
+      </div>
+    </motion.div>
+  )
+}
