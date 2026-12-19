@@ -96,7 +96,7 @@ function ProgressNote() {
           <h2 id="progress-heading" className="font-display text-[1.4rem] font-bold leading-tight">
             Your progress stays in this browser.
           </h2>
-          <p className="mt-1 font-semibold text-ink-muted">Nothing to sign up for. Nothing sent anywhere.</p>
+          <p className="mt-1 font-semibold text-ink-muted">Nothing to sign up for, and you can clear it any time.</p>
         </div>
       </div>
 
