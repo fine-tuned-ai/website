@@ -1,5 +1,6 @@
 import { lazy } from 'react'
 import { Route, Routes, useLocation } from 'react-router-dom'
+import { Analytics } from '@vercel/analytics/react'
 import { Layout } from './components/layout/Layout'
 import Home from './pages/Home'
 
@@ -22,6 +23,7 @@ export default function App() {
         <Route path="/contact" element={<Contact />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
+      <Analytics />
     </Layout>
   )
 }
