@@ -1,4 +1,4 @@
-import { motion, useInView, useMotionValueEvent, useReducedMotion, useScroll, useSpring } from 'framer-motion'
+import { motion, useInView, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion'
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode, type RefObject } from 'react'
 import { Link } from 'react-router-dom'
 import { Tuni } from '../brand/Tuni'
@@ -208,18 +208,29 @@ function useThread(wrap: RefObject<HTMLDivElement | null>, b1: BadgeRef, b2: Bad
     b3.current?.classList.toggle('is-landed', done)
   }, [done, b3])
 
+  // Drawn by revealing a dash as long as the line itself, in real pixels. (framer's `pathLength` relies on the
+  // SVG pathLength attribute, which older iPhone Safari ignores: the half-drawn line came out dotted there.)
+  const path = useRef<SVGPathElement>(null)
+  const [len, setLen] = useState(0)
+  useLayoutEffect(() => {
+    setLen(path.current ? Math.ceil(path.current.getTotalLength()) + 2 : 0)
+  }, [geo?.d])
+  const offset = useTransform(drawn, (v) => len * (1 - Math.min(1, Math.max(0, v))))
+
   return (
     <>
       <div ref={track} className="pointer-events-none absolute inset-x-0" style={{ top: geo?.top ?? 0, height: geo?.height ?? 1 }} aria-hidden />
       {geo && (
         <svg className="pointer-events-none absolute left-0 top-0 overflow-visible" width={geo.w} height={geo.h} viewBox={`0 0 ${geo.w} ${geo.h}`} fill="none" aria-hidden>
           <motion.path
+            ref={path}
             d={geo.d}
             stroke="var(--color-orange)"
             strokeWidth={geo.wide ? 11 : 8}
             strokeLinecap="round"
             strokeLinejoin="round"
-            style={reduce ? undefined : { pathLength: drawn }}
+            // until it's measured, hide it rather than flash the whole line
+            style={reduce ? undefined : { strokeDasharray: `${len} ${len}`, strokeDashoffset: offset, opacity: len ? 1 : 0 }}
           />
         </svg>
       )}
@@ -302,28 +313,29 @@ function TurnVisual() {
       <Stage className="bg-orange !shadow-none">
         <div className="absolute inset-0 rounded-[28px]" style={{ boxShadow: 'inset 0 -8px 0 #D9530A' }} />
         <div className="absolute inset-x-5 bottom-7 top-5 rounded-[20px] bg-white" style={{ boxShadow: '0 5px 0 #D9530A' }}>
-          <div className="absolute bottom-6 left-6 grid h-[104px] w-[132px] place-items-center rounded-[18px] border-[3px] border-dashed border-night/30">
+          {/* Sized in % of the card so the tray and Tuni never overlap, however narrow the phone. */}
+          <div className="absolute bottom-[14%] left-[7%] aspect-[132/104] w-[52%] max-w-[150px] rounded-[18px] border-[3px] border-dashed border-night/30">
             <motion.span
-              className="absolute -right-3 -top-3 grid size-10 place-items-center rounded-full bg-verdict-right text-white"
+              className="absolute -right-3 -top-3 z-10 grid size-9 place-items-center rounded-full bg-verdict-right text-white"
               initial={false}
               animate={play ? { scale: [0, 0, 0, 1, 1, 0], opacity: [0, 0, 0, 1, 1, 0] } : { scale: 1, opacity: 1 }}
               transition={play ? loop : { duration: 0 }}
             >
-              <svg viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth={3.5} strokeLinecap="round" strokeLinejoin="round">
+              <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth={3.5} strokeLinecap="round" strokeLinejoin="round">
                 <path d="M5 12.5 10 17 19 7.5" />
               </svg>
             </motion.span>
+            <motion.div
+              className="absolute inset-x-[12%] inset-y-[16%] grid place-items-center rounded-[14px] border-[3px] border-night bg-cream"
+              style={{ boxShadow: '0 4px 0 rgba(29,27,58,0.22)' }}
+              initial={false}
+              animate={play ? { x: [12, 12, 0, 0, 12, 12], y: [-70, -78, 0, 0, -70, -70], rotate: [6, 3, 0, 0, 6, 6], opacity: [1, 1, 1, 1, 0, 1] } : { x: 0, y: 0, rotate: 0, opacity: 1 }}
+              transition={play ? loop : { duration: 0 }}
+            >
+              <span className="h-2.5 w-[56%] rounded-full bg-night/25" />
+            </motion.div>
           </div>
-          <motion.div
-            className="absolute bottom-[38px] left-[42px] grid h-[72px] w-[100px] place-items-center rounded-[14px] border-[3px] border-night bg-cream"
-            style={{ boxShadow: '0 4px 0 rgba(29,27,58,0.22)' }}
-            initial={false}
-            animate={play ? { x: [96, 96, 0, 0, 96, 96], y: [-70, -78, 0, 0, -70, -70], rotate: [8, 4, 0, 0, 8, 8], opacity: [1, 1, 1, 1, 0, 1] } : { x: 0, y: 0, rotate: 0, opacity: 1 }}
-            transition={play ? loop : { duration: 0 }}
-          >
-            <span className="h-2.5 w-14 rounded-full bg-night/25" />
-          </motion.div>
-          <span className="beat-bob absolute bottom-4 right-4 block w-[30%] max-w-[112px]">
+          <span className="beat-bob absolute bottom-[8%] right-[5%] block w-[30%] max-w-[112px]">
             <Tuni mood="proud" size={112} className="!w-full" />
           </span>
         </div>
