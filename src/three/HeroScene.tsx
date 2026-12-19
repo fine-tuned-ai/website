@@ -1,4 +1,4 @@
-import { Canvas, useFrame, useThree } from '@react-three/fiber'
+import { Canvas, useFrame } from '@react-three/fiber'
 import { useRef, type MutableRefObject } from 'react'
 import * as THREE from 'three'
 import { FloatingTiles, type Tile } from './FloatingTiles'
@@ -17,10 +17,9 @@ const TILES: Tile[] = [
 
 /** Keeps the composition framed on any aspect ratio: phone portrait to ultrawide. */
 function Framing() {
-  const { camera, size } = useThree()
-  useFrame(() => {
-    const aspect = size.width / size.height
-    const cam = camera as THREE.PerspectiveCamera
+  useFrame((state) => {
+    const aspect = state.size.width / state.size.height
+    const cam = state.camera as THREE.PerspectiveCamera
     // the scene is ~5.4 units wide and ~5.6 tall; fit whichever is tighter
     const fitH = 5.9
     const fitW = 5.8

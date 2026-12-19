@@ -1,0 +1,10 @@
+{
+  "number": 1,
+  "slug": "01-good-news-in-spam",
+  "season": 1,
+  "title": "You Use AI Every Day and Don't Even Know It",
+  "idea": "The AI in things I use every day, like the spam filter, the map and the keyboard, is a machine that learned from lots of examples instead of only following rules someone wrote. So it makes guesses, and its guesses can be wrong.",
+  "activity": { "name": "Be the spam filter" },
+  "youtubeId": "",
+  "synced": { "from": "video-engine@3aa528a", "at": "2026-12-18T00:00:00.000Z" }
+}

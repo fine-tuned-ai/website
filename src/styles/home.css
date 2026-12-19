@@ -1,0 +1,116 @@
+/* Home, header and footer styles. Theme-aware: use var(--bg), var(--surface), var(--ink)... or [data-theme='dark'] overrides. */
+
+/* Hero headline: bigger than the display size, tight lines */
+.hero-title {
+  font-size: clamp(3.3rem, 1.4rem + 7.2vw, 6.9rem);
+  line-height: 0.94;
+  letter-spacing: -0.02em;
+}
+
+/* Marquee: two identical rows slide by half their width */
+@keyframes ft-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.ft-marquee {
+  animation: ft-marquee 55s linear infinite;
+}
+.ft-marquee:hover {
+  animation-play-state: paused;
+}
+.marquee-mask {
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+}
+
+/* Beats: gentle idle motion for the drawings (off when the visitor prefers reduced motion) */
+@keyframes beat-float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -6px;
+  }
+}
+@keyframes beat-peek {
+  0%,
+  55%,
+  100% {
+    translate: 0 0;
+  }
+  70%,
+  90% {
+    translate: 0 -12%;
+  }
+}
+@keyframes beat-pulse {
+  0%,
+  100% {
+    scale: 1;
+  }
+  50% {
+    scale: 1.08;
+  }
+}
+@keyframes beat-glow {
+  0%,
+  100% {
+    scale: 1;
+    rotate: -4deg;
+  }
+  50% {
+    scale: 1.06;
+    rotate: 4deg;
+  }
+}
+.beat-peek {
+  animation: beat-peek 4.5s var(--ease-out) infinite;
+}
+.beat-play {
+  animation: beat-pulse 2.4s var(--ease-out) infinite;
+}
+.beat-glow {
+  animation: beat-glow 3s var(--ease-out) infinite;
+}
+.beat-bob {
+  animation: beat-float 3s var(--ease-out) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .beat-peek,
+  .beat-play,
+  .beat-glow,
+  .beat-bob {
+    animation: none;
+  }
+}
+
+/* Beats: the last badge pops when the line lands on it */
+.beat-badge-last {
+  transition:
+    scale 0.45s var(--ease-spring),
+    box-shadow 0.3s var(--ease-out);
+}
+.beat-badge-last.is-landed {
+  scale: 1.18;
+  box-shadow: 0 0 0 4px var(--color-night);
+}
+[data-theme='dark'] .beat-badge-last.is-landed {
+  box-shadow: 0 0 0 4px var(--color-cream);
+}
+
+/* "not show-off": a handwritten strike through the word */
+.strike::after {
+  content: '';
+  position: absolute;
+  left: -6%;
+  right: -6%;
+  top: 55%;
+  height: 0.14em;
+  border-radius: 99px;
+  background: currentColor;
+  rotate: -5deg;
+}

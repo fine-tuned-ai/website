@@ -1,7 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <rect x="2" y="7" width="96" height="91" rx="24" fill="#D9530A"/>
-  <rect x="2" y="2" width="96" height="91" rx="24" fill="#FF6B1A"/>
-  <path d="M17 52.5 C19.5 46 21 39.5 23.6 39.5 C26.6 39.5 25.8 57 28.6 57 C31.2 57 30.2 41 32.4 41 C34.8 41 34.6 54.5 37 54.5 C40.4 54.5 42.2 32 49.6 32 C57.6 32 61.6 58.6 70.4 58.6 C76.8 58.6 80.4 49 82.4 42" fill="none" stroke="#fff" stroke-width="7.6" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="82.4" cy="40.8" r="7.6" fill="#fff"/>
-  <circle cx="82.4" cy="40.8" r="4.2" fill="#1D1B3A"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect x="2" y="6" width="96" height="92" rx="28" fill="#D9530A"/><rect x="2" y="2" width="96" height="92" rx="28" fill="#FF6B1A"/><path d="M15 54 L20 43 L25 60 L30 45 L35 56 C43 27 54 27 62 49 S79 69 85 44" fill="none" stroke="#FFFFFF" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="85" cy="44" r="8" fill="#FFFFFF"/><circle cx="85" cy="44" r="4.6" fill="#1D1B3A" fill-opacity="0.85"/></svg>

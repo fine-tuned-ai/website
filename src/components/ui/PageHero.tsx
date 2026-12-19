@@ -1,65 +1,47 @@
 import { motion } from 'framer-motion'
 import type { ReactNode } from 'react'
-
-type Tone = 'orange' | 'night' | 'plain'
+import { TuneWave } from './TuneWave'
 
 /**
- * Inner-page header. Orange leads (light), Night grounds it (dark); "plain" sits on the page colour.
- * Pass `color` to use a season colour instead.
+ * Inner-page header: a full-bleed orange band (the same in light and dark mode) with the brand wave tuning itself
+ * in the background and the visual (usually Tuni) standing on the band's solid bottom edge.
+ * The big title is white (fine on orange at this size, bold); everything smaller is Night.
  */
 export function PageHero({
   eyebrow,
   title,
   intro,
   visual,
-  tone = 'orange',
-  color,
-  depth,
-  ink,
   children,
 }: {
   eyebrow?: ReactNode
   title: ReactNode
   intro?: ReactNode
+  /** shown beside the text on wide screens and under it, smaller, on phones; size it responsively yourself */
   visual?: ReactNode
-  tone?: Tone
-  color?: string
-  depth?: string
-  ink?: string
   children?: ReactNode
 }) {
-  const custom = !!color
-  const toneClass = custom
-    ? ''
-    : tone === 'orange'
-      ? 'bg-orange text-night dark:bg-night dark:text-cream'
-      : tone === 'night'
-        ? 'bg-night text-cream dark:bg-night-depth'
-        : 'bg-bg text-ink'
-  const lightInk = custom ? ink === '#FFFFFF' : tone === 'night'
-  const titleClass = custom
-    ? lightInk
-      ? 'text-white text-raised-night'
-      : 'text-night'
-    : tone === 'orange'
-      ? 'text-white text-raised dark:text-cream dark:[text-shadow:0_0.06em_0_#0F0D22]'
-      : tone === 'night'
-        ? 'text-cream'
-        : 'text-ink'
   return (
-    <section
-      className={`relative overflow-hidden pb-14 pt-[calc(64px+3rem)] sm:pb-20 sm:pt-[calc(70px+4.5rem)] ${toneClass}`}
-      style={custom ? { background: color, color: ink, boxShadow: depth ? `inset 0 -10px 0 ${depth}` : undefined } : undefined}
-    >
-      <div className={`container-ft relative grid items-center gap-10 ${visual ? 'md:grid-cols-[1.2fr_1fr]' : ''}`}>
-        <div className="relative z-10">
+    <section className="relative overflow-hidden border-b-[10px] border-orange-depth bg-orange pt-[calc(64px+2.5rem)] text-night sm:pt-[calc(70px+3.5rem)]">
+      <TuneWave
+        loop
+        duration={2.4}
+        stroke="var(--color-orange-depth)"
+        dotInk="var(--color-orange)"
+        strokeWidth={18}
+        width={900}
+        height={260}
+        className="pointer-events-none absolute -right-24 bottom-6 w-[150%] max-w-none opacity-70 sm:-right-10 sm:w-[70%] lg:w-[58%]"
+      />
+      <div className={`container-ft relative grid items-end gap-6 ${visual ? 'md:grid-cols-[1.5fr_1fr] md:gap-10' : ''}`}>
+        <div className={`relative z-10 ${visual ? 'pb-2 md:pb-16' : 'pb-12 sm:pb-16'}`}>
           {eyebrow && (
             <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="mb-4">
               {eyebrow}
             </motion.div>
           )}
           <motion.h1
-            className={`text-h1 !text-[clamp(2.5rem,1.6rem+3.6vw,4.25rem)] ${titleClass}`}
+            className="text-display text-white text-raised"
             initial={{ opacity: 0, y: 26 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ type: 'spring', stiffness: 150, damping: 18, delay: 0.05 }}
@@ -68,7 +50,7 @@ export function PageHero({
           </motion.h1>
           {intro && (
             <motion.p
-              className={`mt-5 max-w-2xl text-[1.1rem] font-bold leading-relaxed sm:text-[1.2rem] ${custom ? (lightInk ? 'text-white/90' : 'text-night/85') : tone === 'plain' ? 'text-ink-muted' : tone === 'night' ? 'text-cream/80' : 'text-night/85 dark:text-cream/80'}`}
+              className="mt-5 max-w-xl text-[1.15rem] font-bold leading-snug sm:text-[1.3rem]"
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.15 }}
@@ -84,12 +66,13 @@ export function PageHero({
         </div>
         {visual && (
           <motion.div
-            className="relative"
-            initial={{ opacity: 0, scale: 0.9, y: 20 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ type: 'spring', stiffness: 120, damping: 16, delay: 0.15 }}
+            className="relative z-10 -mt-2 flex justify-end md:mt-0 md:justify-center"
+            initial={{ opacity: 0, y: 60 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ type: 'spring', stiffness: 120, damping: 14, delay: 0.2 }}
           >
-            {visual}
+            {/* stands on the band's bottom edge */}
+            <div className="translate-y-[6px]">{visual}</div>
           </motion.div>
         )}
       </div>
@@ -97,13 +80,7 @@ export function PageHero({
   )
 }
 
-/** Small numbered eyebrow pill for page heroes. */
-export function HeroEyebrow({ children, light = false }: { children: ReactNode; light?: boolean }) {
-  return (
-    <span
-      className={`inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-sm font-extrabold ${light ? 'bg-white text-night' : 'bg-night text-white dark:bg-orange dark:text-night'}`}
-    >
-      {children}
-    </span>
-  )
+/** The small pill above a page title (on the orange band). */
+export function HeroEyebrow({ children }: { children: ReactNode }) {
+  return <span className="inline-flex items-center gap-2 rounded-full bg-night px-3.5 py-1.5 text-sm font-extrabold text-white">{children}</span>
 }

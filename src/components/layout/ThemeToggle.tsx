@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { useTheme } from '../../theme/ThemeProvider'
+import { useTheme } from '../../theme/theme'
 import { Moon, Sun } from '../ui/icons'
 
 /** Chunky raised switch: sun for light, moon for dark. */

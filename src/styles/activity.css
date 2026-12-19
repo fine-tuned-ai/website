@@ -1,0 +1,115 @@
+/* Activity kit styles (owner: activity kit). Theme-aware: every colour the kit draws with is a variable
+   below, set for light and swapped for dark, so cards, trays, phones, stamps and notebooks read in both. */
+
+:root,
+[data-theme='light'] {
+  --ak-stage: #fff4ea; /* the play area inside the frame */
+  --ak-stage-blob: #ffe3d1;
+  --ak-card: #ffffff; /* message cards, trays' insides */
+  --ak-card-ink: #1d1b3a;
+  --ak-card-muted: #6a6787;
+  --ak-card-line: #eadccd;
+  --ak-card-depth: #eadbc9;
+  --ak-stamp-bg: rgba(255, 255, 255, 0.94);
+  --ak-stamp-night: #1d1b3a;
+  --ak-stamp-orange: #d9530a;
+  --ak-junk: #1d1b3a; /* the night tray and choice */
+  --ak-junk-ink: #ffffff;
+  --ak-junk-depth: #0e0d22;
+  --ak-wall: #ffe3d1; /* phone wallpaper */
+  --ak-wall-a: rgba(255, 107, 26, 0.28);
+  --ak-wall-b: rgba(255, 255, 255, 0.6);
+  --ak-phone-ink: #1d1b3a;
+  --ak-bezel: #1d1b3a;
+  --ak-bezel-depth: #0e0d22;
+  --ak-glow: rgba(255, 107, 26, 0.38); /* highlighter behind clue words */
+  --ak-tuni-stage: #fff4ea; /* Tuni always sits on a light disc */
+  --ak-confetti-night: #1d1b3a;
+  --ak-rule: #1d1b3a;
+  --ak-rule-depth: #0e0d22;
+  --ak-ray-1: #ffc7a3;
+  --ak-ray-2: #ffe3d1;
+}
+
+[data-theme='dark'] {
+  --ak-stage: #1d1b3a;
+  --ak-stage-blob: #24214a;
+  --ak-card: #34305f;
+  --ak-card-ink: #fff4ea;
+  --ak-card-muted: #c3bfe0;
+  --ak-card-line: #45407a;
+  --ak-card-depth: #0e0d22;
+  --ak-stamp-bg: rgba(29, 27, 58, 0.92);
+  --ak-stamp-night: #fff4ea;
+  --ak-stamp-orange: #ff8a47;
+  --ak-junk: #0e0d22;
+  --ak-junk-ink: #fff4ea;
+  --ak-junk-depth: #000000;
+  --ak-wall: #0e0d22;
+  --ak-wall-a: rgba(123, 92, 255, 0.3);
+  --ak-wall-b: rgba(42, 168, 242, 0.14);
+  --ak-phone-ink: #fff4ea;
+  --ak-bezel: #07061a;
+  --ak-bezel-depth: #000000;
+  --ak-glow: rgba(255, 107, 26, 0.5);
+  --ak-tuni-stage: #fff4ea;
+  --ak-confetti-night: #fff4ea;
+  --ak-rule: #0e0d22;
+  --ak-rule-depth: #000000;
+  --ak-ray-1: #ff6b1a;
+  --ak-ray-2: #d9530a;
+}
+
+/* The frame's step progress: the current step's pill grows to hold its name */
+.ak-seg {
+  transition:
+    flex-grow 0.35s var(--ease-out),
+    background-color 0.25s;
+}
+
+/* Tray "drop here" outline while it is empty */
+.ak-drop {
+  border: 2px dashed var(--ak-card-line);
+}
+
+/* Tuni's sunburst on the finish screen: solid rays, slowly turning */
+@keyframes ak-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.ak-rays {
+  animation: ak-spin 28s linear infinite;
+}
+
+/* A soft bob for "tap here" targets */
+@keyframes ak-nudge {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+.ak-nudge {
+  animation: ak-nudge 1.6s var(--ease-out) infinite;
+}
+
+/* Hide the horizontal scrollbar on chip rows (still scrolls by touch, wheel and keyboard) */
+.ak-scroll-x {
+  scrollbar-width: none;
+}
+.ak-scroll-x::-webkit-scrollbar {
+  display: none;
+}
+
+/* A scrolling phone screen (PhoneFrame with a fixed height): a slim, quiet scrollbar */
+.ak-scroll-y {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, currentColor 35%, transparent) transparent;
+}
+.ak-scroll-y:focus-visible {
+  outline: 3px solid var(--color-orange);
+  outline-offset: -3px;
+}

@@ -1,0 +1,76 @@
+{
+  "inbox": {
+    "step": 0,
+    "reached": 0,
+    "tab": "spam",
+    "seenSpam": true,
+    "noticed": [
+      "A prize"
+    ],
+    "version": 2
+  },
+  "sort": {
+    "step": 1,
+    "reached": 1,
+    "tab": "spam",
+    "seenSpam": true,
+    "noticed": [
+      "A prize"
+    ],
+    "guesses": {
+      "A": "spam"
+    },
+    "version": 2
+  },
+  "check-fooled": {
+    "step": 2,
+    "reached": 2,
+    "tab": "spam",
+    "seenSpam": true,
+    "noticed": [
+      "A prize",
+      "Hurry"
+    ],
+    "guesses": {
+      "A": "spam",
+      "B": "spam",
+      "C": "inbox",
+      "D": "inbox"
+    },
+    "version": 2
+  },
+  "check-caught": {
+    "step": 2,
+    "reached": 2,
+    "tab": "spam",
+    "seenSpam": true,
+    "noticed": [
+      "Click here"
+    ],
+    "guesses": {
+      "A": "inbox",
+      "B": "spam",
+      "C": "inbox",
+      "D": "spam"
+    },
+    "version": 2
+  },
+  "finish": {
+    "step": 3,
+    "reached": 3,
+    "tab": "spam",
+    "seenSpam": true,
+    "noticed": [
+      "A prize",
+      "Hurry"
+    ],
+    "guesses": {
+      "A": "spam",
+      "B": "spam",
+      "C": "inbox",
+      "D": "spam"
+    },
+    "rescued": true,
+    "version": 2
+  }
+}

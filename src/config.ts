@@ -1,16 +1,19 @@
 /**
- * Site-wide settings. Put the real channel links here when they are ready;
- * every "Watch" / social button reads from this one place.
+ * Site-wide settings. Every link, address and name on the site reads from here.
+ * Leave a link empty ('') until it exists: the buttons that use it are hidden, never broken.
  */
 export const site = {
   name: 'finetuned',
-  tagline: 'Learn AI by doing.',
-  promise: 'A new AI experiment every Saturday',
-  audience: 'For curious students in Class 5–10, and the parents and teachers who guide them.',
+  tagline: 'Tune your mind to AI.',
+  /** The brand promise: why every episode comes with an activity. */
+  promise: 'Learn AI by doing.',
+  audience: 'For curious students in Classes 5 to 10, and the parents and teachers who learn alongside them.',
   links: {
-    youtube: 'https://www.youtube.com/',
-    instagram: 'https://www.instagram.com/',
+    youtube: 'https://www.youtube.com/@finetuned-ai',
+    instagram: 'https://www.instagram.com/finetuned_ai/',
   },
-  /** New episodes go live on Saturday at this local hour (24h). */
-  releaseHour: 17,
+  /** Where the contact form sends messages (it opens the visitor's own email app). */
+  email: 'finetuned2418@gmail.com',
 } as const
+
+export const hasLink = (url: string) => url.trim().length > 0
