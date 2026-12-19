@@ -39,8 +39,3 @@ export function Stagger({ children, className = '', gap = 0.08 }: { children: Re
     </motion.div>
   )
 }
-
-export const staggerItem = {
-  hidden: { opacity: 0, y: 26 },
-  show: { opacity: 1, y: 0, transition: { type: 'spring' as const, stiffness: 150, damping: 18 } },
-}

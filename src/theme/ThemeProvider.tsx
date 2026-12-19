@@ -1,10 +1,24 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
+import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
+import { ThemeContext, type Theme } from './theme'
 
-export type Theme = 'light' | 'dark'
+const KEY = 'ft-theme'
 
-type ThemeCtx = { theme: Theme; toggle: () => void; setTheme: (t: Theme) => void }
-
-const Ctx = createContext<ThemeCtx | null>(null)
+// Storage can be blocked (private modes, strict settings): the toggle must still work, just without remembering.
+function readSaved(): Theme | null {
+  try {
+    const v = localStorage.getItem(KEY)
+    return v === 'dark' || v === 'light' ? v : null
+  } catch {
+    return null
+  }
+}
+function save(t: Theme) {
+  try {
+    localStorage.setItem(KEY, t)
+  } catch {
+    /* not remembered, still applied */
+  }
+}
 
 function initialTheme(): Theme {
   if (typeof document !== 'undefined' && document.documentElement.dataset.theme === 'dark') return 'dark'
@@ -25,25 +39,19 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const mq = window.matchMedia('(prefers-color-scheme: dark)')
     const onChange = (e: MediaQueryListEvent) => {
-      if (!localStorage.getItem('ft-theme')) setThemeState(e.matches ? 'dark' : 'light')
+      if (!readSaved()) setThemeState(e.matches ? 'dark' : 'light')
     }
     mq.addEventListener('change', onChange)
     return () => mq.removeEventListener('change', onChange)
   }, [])
 
   const setTheme = useCallback((t: Theme) => {
-    localStorage.setItem('ft-theme', t)
+    save(t)
     setThemeState(t)
   }, [])
 
   const toggle = useCallback(() => setTheme(theme === 'dark' ? 'light' : 'dark'), [theme, setTheme])
 
   const value = useMemo(() => ({ theme, toggle, setTheme }), [theme, toggle, setTheme])
-  return <Ctx.Provider value={value}>{children}</Ctx.Provider>
-}
-
-export function useTheme() {
-  const v = useContext(Ctx)
-  if (!v) throw new Error('useTheme must be used inside ThemeProvider')
-  return v
+  return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>
 }

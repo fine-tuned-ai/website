@@ -1,12 +1,29 @@
 import { useReducedMotion } from 'framer-motion'
-import { Suspense, useEffect, useRef, useState, type ReactNode } from 'react'
+import { Component, Suspense, useEffect, useRef, useState, type ReactNode } from 'react'
 
+// Probed once per page load; the probe's context is released straight away.
+let webgl: boolean | undefined
 function hasWebGL() {
+  if (webgl !== undefined) return webgl
   try {
     const c = document.createElement('canvas')
-    return !!(c.getContext('webgl2') || c.getContext('webgl'))
+    const gl = (c.getContext('webgl2') || c.getContext('webgl')) as WebGLRenderingContext | null
+    webgl = !!gl
+    gl?.getExtension('WEBGL_lose_context')?.loseContext()
   } catch {
-    return false
+    webgl = false
+  }
+  return webgl
+}
+
+/** If the 3D scene fails (lost context, a chunk that won't load...), show the 2D fallback instead. */
+class SceneBoundary extends Component<{ fallback: ReactNode; children: ReactNode }, { failed: boolean }> {
+  state = { failed: false }
+  static getDerivedStateFromError() {
+    return { failed: true }
+  }
+  render() {
+    return this.state.failed ? this.props.fallback : this.props.children
   }
 }
 
@@ -45,9 +62,16 @@ export function Stage3D({
   }, [])
 
   const use3D = supported && !reduce
+  const flat = <div className="absolute inset-0 grid place-items-center">{fallback}</div>
   return (
     <div ref={ref} className={className}>
-      {use3D && near ? <Suspense fallback={<div className="absolute inset-0 grid place-items-center">{fallback}</div>}>{children(visible)}</Suspense> : <div className="absolute inset-0 grid place-items-center">{fallback}</div>}
+      {use3D && near ? (
+        <SceneBoundary fallback={flat}>
+          <Suspense fallback={flat}>{children(visible)}</Suspense>
+        </SceneBoundary>
+      ) : (
+        flat
+      )}
     </div>
   )
 }

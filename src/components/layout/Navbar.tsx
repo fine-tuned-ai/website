@@ -1,11 +1,11 @@
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'framer-motion'
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
-import { latestEpisodes } from '../../data/episodes'
-import { seasons } from '../../data/seasons'
-import { useTheme } from '../../theme/ThemeProvider'
+import { site } from '../../config'
+import { useTheme } from '../../theme/theme'
+import { episodePath, latestEpisode } from '../../episodes'
 import { Logo } from '../brand/Logo'
-import { ArrowRight, Cross, Menu, Play } from '../ui/icons'
+import { ArrowRight, Cross, Flask, Menu, Play } from '../ui/icons'
 import { navLinks } from './nav'
 import { ThemeToggle } from './ThemeToggle'
 
@@ -15,9 +15,18 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const { scrollY } = useScroll()
   const last = useRef(0)
-  const location = useLocation()
+  const { pathname } = useLocation()
+  const latest = latestEpisode()
   const { theme } = useTheme()
-  const latest = latestEpisodes(1)[0]
+  const dark = theme === 'dark'
+
+  // Close the menu and show the bar again whenever the page changes.
+  const [shownPath, setShownPath] = useState(pathname)
+  if (shownPath !== pathname) {
+    setShownPath(pathname)
+    setOpen(false)
+    setHidden(false)
+  }
 
   // Hide on scroll down, show on scroll up.
   useMotionValueEvent(scrollY, 'change', (y) => {
@@ -29,18 +38,35 @@ export function Navbar() {
     else if (y < prev - 4 || y < 160) setHidden(false)
   })
 
-  // Close the menu on navigation.
+  // While the menu is open: lock page scroll, close on Escape, and keep Tab inside the menu
+  // (its links plus the close button). When it closes, focus goes back to the menu button.
+  const menuButton = useRef<HTMLButtonElement>(null)
+  const wasOpen = useRef(false)
   useEffect(() => {
-    setOpen(false)
-    setHidden(false)
-  }, [location.pathname])
-
-  // Lock page scroll while the menu is open, close on Escape.
-  useEffect(() => {
-    if (!open) return
+    if (!open) {
+      if (wasOpen.current) menuButton.current?.focus({ preventScroll: true })
+      wasOpen.current = false
+      return
+    }
+    wasOpen.current = true
     const prev = document.body.style.overflow
     document.body.style.overflow = 'hidden'
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false)
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setOpen(false)
+        return
+      }
+      if (e.key !== 'Tab') return
+      const panel = document.getElementById('mobile-menu')
+      const items = [menuButton.current, ...(panel ? Array.from(panel.querySelectorAll<HTMLElement>('a[href], button:not([disabled])')) : [])].filter(
+        (el): el is HTMLElement => !!el,
+      )
+      if (items.length === 0) return
+      const at = items.indexOf(document.activeElement as HTMLElement)
+      const next = e.shiftKey ? (at <= 0 ? items.length - 1 : at - 1) : at === -1 || at === items.length - 1 ? 0 : at + 1
+      e.preventDefault()
+      items[next].focus()
+    }
     window.addEventListener('keydown', onKey)
     return () => {
       document.body.style.overflow = prev
@@ -48,9 +74,9 @@ export function Navbar() {
     }
   }, [open])
 
-  // Close the overlay if the viewport grows past the collapse breakpoint.
+  // Close the overlay if the viewport grows past the breakpoint where the full nav shows.
   useEffect(() => {
-    const mq = window.matchMedia('(min-width: 1024px)')
+    const mq = window.matchMedia('(min-width: 768px)')
     const onChange = () => mq.matches && setOpen(false)
     mq.addEventListener('change', onChange)
     return () => mq.removeEventListener('change', onChange)
@@ -62,6 +88,7 @@ export function Navbar() {
         Skip to content
       </a>
       <motion.header
+        onFocusCapture={() => setHidden(false)}
         className="fixed inset-x-0 top-0 z-50 pt-[max(0.75rem,env(safe-area-inset-top))]"
         animate={{ y: hidden ? '-120%' : '0%' }}
         transition={{ type: 'spring', stiffness: 380, damping: 36 }}
@@ -69,25 +96,26 @@ export function Navbar() {
         <div className="container-ft">
           <nav
             aria-label="Main"
-            className="flex h-[64px] items-center justify-between gap-3 rounded-[20px] border-2 border-line bg-surface pl-4 pr-2.5 sm:h-[70px] sm:pl-5 sm:pr-3"
-            style={{ boxShadow: scrolled || open ? '0 6px 0 var(--depth)' : '0 6px 0 rgba(29,27,58,0.18)' }}
+            className="flex h-[66px] items-center justify-between gap-2 rounded-[22px] border-2 border-line bg-surface pl-3.5 pr-2.5 transition-shadow sm:h-[78px] sm:gap-3 sm:pl-5 sm:pr-3"
+            style={{ boxShadow: scrolled || open ? '0 6px 0 var(--color-depth)' : dark ? '0 6px 0 #0E0D22' : '0 6px 0 rgba(29,27,58,0.18)' }}
           >
-            <Link to="/" className="shrink-0 rounded-xl" aria-label="finetuned home">
-              <Logo tone={theme === 'dark' ? 'night' : 'light'} height={34} className="hidden min-[380px]:inline-flex" />
-              <Logo tone={theme === 'dark' ? 'night' : 'light'} height={30} className="min-[380px]:hidden" />
+            <Link to="/" className="shrink-0 rounded-xl" aria-label="finetuned, home">
+              <Logo tone={dark ? 'night' : 'light'} height={40} className="hidden sm:block" />
+              <Logo tone={dark ? 'night' : 'light'} height={34} className="hidden min-[380px]:block sm:hidden" />
+              <Logo tone={dark ? 'night' : 'light'} height={29} className="min-[380px]:hidden" />
             </Link>
 
-            <ul className="hidden items-center gap-1 lg:flex">
+            <ul className="hidden items-center gap-1 md:flex">
               {navLinks.map((l) => (
                 <li key={l.to}>
-                  <NavLink to={l.to} className="relative block rounded-xl px-3.5 py-2 text-[1.02rem] font-extrabold xl:px-4">
+                  <NavLink to={l.to} className="relative block rounded-xl px-3.5 py-2 text-[1.02rem] font-extrabold lg:px-4">
                     {({ isActive }) => (
                       <>
                         {isActive && (
                           <motion.span
                             layoutId="nav-pill"
                             className="absolute inset-0 rounded-xl bg-orange"
-                            style={{ boxShadow: '0 4px 0 #D9530A' }}
+                            style={{ boxShadow: '0 4px 0 var(--color-orange-depth)' }}
                             transition={{ type: 'spring', stiffness: 420, damping: 32 }}
                           />
                         )}
@@ -101,14 +129,17 @@ export function Navbar() {
 
             <div className="flex items-center gap-2 sm:gap-2.5">
               <ThemeToggle />
-              <Link to={`/episodes/${latest.ep}`} className="btn btn-sm hidden sm:inline-flex">
-                <Play size={16} /> Watch Ep {latest.ep}
-              </Link>
+              {latest && (
+                <Link to={episodePath(latest)} className="btn btn-sm hidden lg:inline-flex">
+                  <Play size={15} /> Latest episode
+                </Link>
+              )}
               <button
+                ref={menuButton}
                 type="button"
                 onClick={() => setOpen((v) => !v)}
-                className="grid size-11 place-items-center rounded-[14px] bg-night text-white active:translate-y-[2px] lg:hidden dark:bg-cream dark:text-night"
-                style={{ boxShadow: `0 4px 0 ${theme === 'dark' ? '#CDBBA8' : '#0F0D22'}` }}
+                className="grid size-11 place-items-center rounded-[14px] bg-night text-white active:translate-y-[2px] md:hidden dark:bg-cream dark:text-night"
+                style={{ boxShadow: dark ? '0 4px 0 #CDBBA8' : '0 4px 0 var(--color-night-depth)' }}
                 aria-expanded={open}
                 aria-controls="mobile-menu"
                 aria-label={open ? 'Close menu' : 'Open menu'}
@@ -130,12 +161,12 @@ export function Navbar() {
         </div>
       </motion.header>
 
-      <AnimatePresence>{open && <MobileMenu onClose={() => setOpen(false)} latestEp={latest.ep} />}</AnimatePresence>
+      <AnimatePresence>{open && <MobileMenu onClose={() => setOpen(false)} latestPath={latest ? episodePath(latest) : undefined} />}</AnimatePresence>
     </>
   )
 }
 
-function MobileMenu({ onClose, latestEp }: { onClose: () => void; latestEp: number }) {
+function MobileMenu({ onClose, latestPath }: { onClose: () => void; latestPath?: string }) {
   const panel = useRef<HTMLDivElement>(null)
   useEffect(() => {
     panel.current?.querySelector<HTMLElement>('a')?.focus()
@@ -147,14 +178,14 @@ function MobileMenu({ onClose, latestEp }: { onClose: () => void; latestEp: numb
       role="dialog"
       aria-modal="true"
       aria-label="Menu"
-      className="fixed inset-0 z-40 flex flex-col overflow-y-auto bg-orange text-white lg:hidden"
+      className="fixed inset-0 z-40 flex flex-col overflow-y-auto bg-orange text-white md:hidden"
       initial={{ clipPath: 'circle(0% at calc(100% - 3rem) 3rem)' }}
       animate={{ clipPath: 'circle(150% at calc(100% - 3rem) 3rem)' }}
       exit={{ clipPath: 'circle(0% at calc(100% - 3rem) 3rem)', transition: { duration: 0.32, ease: [0.64, 0, 0.78, 0] } }}
       transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
     >
-      <div className="container-ft flex min-h-full flex-1 flex-col pb-[max(2rem,env(safe-area-inset-bottom))] pt-[calc(64px+2.5rem)] sm:pt-[calc(70px+3rem)] landscape:max-lg:pt-[calc(64px+1.5rem)]">
-        <ul className="grid gap-1 landscape:max-lg:grid-cols-2 landscape:max-lg:gap-x-8">
+      <div className="container-ft flex min-h-full flex-1 flex-col pb-[max(2rem,env(safe-area-inset-bottom))] pt-[calc(64px+2.5rem)] landscape:pt-[calc(64px+1.5rem)]">
+        <ul className="grid gap-1">
           {[{ to: '/', label: 'Home' }, ...navLinks].map((l, i) => (
             <motion.li
               key={l.to}
@@ -168,8 +199,8 @@ function MobileMenu({ onClose, latestEp }: { onClose: () => void; latestEp: numb
                 end={l.to === '/'}
                 onClick={onClose}
                 className={({ isActive }) =>
-                  `group flex items-center justify-between rounded-2xl px-2 py-2 font-display text-[clamp(2rem,9vw,3.25rem)] font-bold leading-[1.1] text-raised landscape:max-lg:text-[1.9rem] ${
-                    isActive ? 'text-night [text-shadow:none]' : ''
+                  `group flex items-center justify-between rounded-2xl px-2 py-2 font-display text-[clamp(2rem,9vw,3.25rem)] font-bold leading-[1.1] ${
+                    isActive ? 'text-night' : 'text-raised'
                   }`
                 }
               >
@@ -180,22 +211,13 @@ function MobileMenu({ onClose, latestEp }: { onClose: () => void; latestEp: numb
           ))}
         </ul>
 
-        <motion.div
-          className="mt-auto pt-10"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0 }}
-          transition={{ delay: 0.5 }}
-        >
-          <div className="mb-6 flex gap-2" aria-hidden>
-            {seasons.map((s) => (
-              <span key={s.n} className="h-3 flex-1 rounded-full" style={{ background: s.n === 1 ? '#fff' : s.color, boxShadow: `0 3px 0 ${s.n === 1 ? '#D9530A' : s.depth}` }} />
-            ))}
-          </div>
-          <p className="mb-4 font-extrabold text-night">A new AI experiment every Saturday.</p>
-          <Link to={`/episodes/${latestEp}`} onClick={onClose} className="btn btn-night btn-lg w-full sm:w-auto">
-            <Play size={18} /> Watch the latest episode
-          </Link>
+        <motion.div className="mt-auto pt-10" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ delay: 0.4 }}>
+          <p className="mb-4 font-display text-[1.6rem] font-bold leading-tight text-night">{site.tagline}</p>
+          {latestPath && (
+            <Link to={latestPath} onClick={onClose} className="btn btn-night btn-lg w-full sm:w-auto">
+              <Flask size={20} /> Try the latest activity
+            </Link>
+          )}
         </motion.div>
       </div>
     </motion.div>
