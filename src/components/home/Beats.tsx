@@ -1,5 +1,5 @@
 import { motion, useInView, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion'
-import { useEffect, useLayoutEffect, useRef, useState, type ReactNode, type RefObject } from 'react'
+import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode, type RefObject } from 'react'
 import { Link } from 'react-router-dom'
 import { Tuni } from '../brand/Tuni'
 import { Reveal } from '../ui/Reveal'
@@ -208,29 +208,43 @@ function useThread(wrap: RefObject<HTMLDivElement | null>, b1: BadgeRef, b2: Bad
     b3.current?.classList.toggle('is-landed', done)
   }, [done, b3])
 
-  // Drawn by revealing a dash as long as the line itself, in real pixels. (framer's `pathLength` relies on the
-  // SVG pathLength attribute, which older iPhone Safari ignores: the half-drawn line came out dotted there.)
+  // Revealed by a clip that grows along the line's main direction (down on phones, right on wide screens).
+  // Not stroke-dash: the jittery start is hundreds of tiny segments that double back, and Safari measures
+  // dash lengths along those differently from getTotalLength, so pieces further down showed up too early.
   const path = useRef<SVGPathElement>(null)
-  const [len, setLen] = useState(0)
+  const [box, setBox] = useState<{ x: number; y: number; w: number; h: number } | null>(null)
   useLayoutEffect(() => {
-    setLen(path.current ? Math.ceil(path.current.getTotalLength()) + 2 : 0)
+    const b = path.current?.getBBox()
+    const pad = 16 // room for the round caps and the stroke width
+    setBox(b ? { x: b.x - pad, y: b.y - pad, w: b.width + pad * 2, h: b.height + pad * 2 } : null)
   }, [geo?.d])
-  const offset = useTransform(drawn, (v) => len * (1 - Math.min(1, Math.max(0, v))))
+  const clamp = (v: number) => Math.min(1, Math.max(0, v))
+  const clipW = useTransform(drawn, (v) => (box ? (geo?.wide ? box.w * clamp(v) : box.w) : 0))
+  const clipH = useTransform(drawn, (v) => (box ? (geo?.wide ? box.h : box.h * clamp(v)) : 0))
+  const clipId = `beats-thread-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
 
   return (
     <>
       <div ref={track} className="pointer-events-none absolute inset-x-0" style={{ top: geo?.top ?? 0, height: geo?.height ?? 1 }} aria-hidden />
       {geo && (
         <svg className="pointer-events-none absolute left-0 top-0 overflow-visible" width={geo.w} height={geo.h} viewBox={`0 0 ${geo.w} ${geo.h}`} fill="none" aria-hidden>
-          <motion.path
+          {!reduce && box && (
+            <defs>
+              <clipPath id={clipId} clipPathUnits="userSpaceOnUse">
+                <motion.rect x={box.x} y={box.y} width={clipW} height={clipH} />
+              </clipPath>
+            </defs>
+          )}
+          <path
             ref={path}
             d={geo.d}
             stroke="var(--color-orange)"
             strokeWidth={geo.wide ? 11 : 8}
             strokeLinecap="round"
             strokeLinejoin="round"
+            clipPath={!reduce && box ? `url(#${clipId})` : undefined}
             // until it's measured, hide it rather than flash the whole line
-            style={reduce ? undefined : { strokeDasharray: `${len} ${len}`, strokeDashoffset: offset, opacity: len ? 1 : 0 }}
+            opacity={reduce || box ? 1 : 0}
           />
         </svg>
       )}
