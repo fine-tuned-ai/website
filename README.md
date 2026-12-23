@@ -2,6 +2,8 @@
 
 The home of **finetuned**: who we are, our episodes, and each episode's activity. *Tune your mind to AI.*
 
+Live at **https://www.fine-tuned.org/** (an episode's page: `https://www.fine-tuned.org/ep/N`).
+
 Finetuned makes short animated stories that each explain one AI idea in plain words. Every episode comes with one hands-on activity, and the activities live on this site. Visitors arrive from the video (usually on a phone), do the activity in their browser, and can read who we are and how to reach us. There is no sign-up and no server: progress is saved only in the visitor's own browser.
 
 ## Run it
