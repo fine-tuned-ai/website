@@ -7,7 +7,7 @@ export const site = {
   tagline: 'Tune your mind to AI.',
   /** The brand promise: why every episode comes with an activity. */
   promise: 'Learn AI by doing.',
-  audience: 'For curious students in Classes 5 to 10, and the parents and teachers who learn alongside them.',
+  audience: 'For students, parents, teachers and anyone completely new to AI.',
   links: {
     youtube: 'https://www.youtube.com/@finetuned-ai',
     instagram: 'https://www.instagram.com/finetuned_ai/',

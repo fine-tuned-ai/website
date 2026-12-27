@@ -43,7 +43,7 @@ const socials = [
 ].filter((s) => hasLink(s.href))
 
 export default function Contact() {
-  usePageTitle('Contact', 'Write to finetuned: questions, ideas for an episode, or a mistake you spotted. Parents, teachers and students welcome.')
+  usePageTitle('Contact', 'Write to finetuned: questions, ideas for an episode, or a mistake you spotted. Students, parents, teachers and beginners welcome.')
   const [topic, setTopic] = useState<Topic>('A question')
   const messageRef = useRef<HTMLTextAreaElement>(null)
   const ready = hasLink(site.email)
@@ -98,7 +98,7 @@ export default function Contact() {
           <div className="mt-8 flex items-center gap-4 rounded-[20px] border-2 border-dashed border-line p-4 sm:p-5">
             <TuniStage mood="proud" size={68} />
             <p className="font-bold">
-              Parents, teachers and students: <span className="text-accent-text">all welcome.</span>
+              Students, parents, teachers and beginners: <span className="text-accent-text">all welcome.</span>
             </p>
           </div>
 

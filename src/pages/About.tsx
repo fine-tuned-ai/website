@@ -63,7 +63,7 @@ export default function About() {
       <PageHero
         eyebrow={<HeroEyebrow>About us</HeroEyebrow>}
         title="Hi, we're finetuned."
-        intro="Short animated stories that help you understand the AI you already use. Made for Classes 5 to 10, and the grown-ups learning with them."
+        intro="Short animated stories that help you understand the AI you already use. Made for students, parents, teachers and anyone completely new to AI."
         visual={<Tuni mood="proud" size={240} className="bob w-[128px]! md:w-[240px]!" />}
       />
 

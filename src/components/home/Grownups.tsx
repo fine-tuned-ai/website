@@ -21,7 +21,7 @@ export function Grownups() {
             <h2 id="grownups-heading" className="mt-3 text-h2">
               Learn alongside them.
             </h2>
-            <p className="mt-2 text-[1.1rem] font-bold text-ink-muted">Made for curious students in Classes 5 to 10.</p>
+            <p className="mt-2 text-[1.1rem] font-bold text-ink-muted">Made for students, parents, teachers and anyone completely new to AI.</p>
           </Reveal>
           <Link to="/about" className="inline-flex min-h-11 items-center gap-1.5 font-extrabold text-accent-text hover:underline">
             More about finetuned <ArrowRight size={18} />
