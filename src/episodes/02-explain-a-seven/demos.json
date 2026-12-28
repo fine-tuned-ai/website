@@ -1,0 +1,564 @@
+{
+  "build": {
+    "version": 1,
+    "step": 0,
+    "reached": 0,
+    "rule": [
+      "top",
+      "down"
+    ],
+    "view": "build",
+    "at": 0,
+    "paused": false,
+    "runs": 0,
+    "tested": [],
+    "newAt": -1,
+    "eyes": {},
+    "askAt": 0,
+    "asked": {},
+    "bonus": false,
+    "mix": {
+      "meant": "7",
+      "top": "flat",
+      "extras": []
+    },
+    "fooled": [],
+    "before": 0,
+    "guess": -1
+  },
+  "first-mistake": {
+    "version": 1,
+    "step": 0,
+    "reached": 0,
+    "rule": [
+      "top",
+      "down"
+    ],
+    "view": "run",
+    "at": 3,
+    "paused": true,
+    "runs": 0,
+    "tested": [],
+    "newAt": -1,
+    "eyes": {},
+    "askAt": 0,
+    "asked": {},
+    "bonus": false,
+    "mix": {
+      "meant": "7",
+      "top": "flat",
+      "extras": []
+    },
+    "fooled": [],
+    "before": 0,
+    "guess": -1
+  },
+  "report": {
+    "version": 1,
+    "step": 0,
+    "reached": 0,
+    "rule": [
+      "top",
+      "down"
+    ],
+    "view": "report",
+    "at": 11,
+    "paused": false,
+    "runs": 1,
+    "tested": [
+      "top",
+      "down"
+    ],
+    "newAt": -1,
+    "eyes": {},
+    "askAt": 0,
+    "asked": {},
+    "bonus": false,
+    "mix": {
+      "meant": "7",
+      "top": "flat",
+      "extras": []
+    },
+    "fooled": [],
+    "before": 0,
+    "guess": -1
+  },
+  "fix": {
+    "version": 1,
+    "step": 0,
+    "reached": 0,
+    "rule": [
+      "top",
+      "down",
+      "bottom"
+    ],
+    "view": "build",
+    "at": 0,
+    "paused": false,
+    "runs": 1,
+    "tested": [
+      "top",
+      "down"
+    ],
+    "newAt": -1,
+    "eyes": {},
+    "askAt": 0,
+    "asked": {},
+    "bonus": false,
+    "mix": {
+      "meant": "7",
+      "top": "flat",
+      "extras": []
+    },
+    "fooled": [],
+    "before": 0,
+    "guess": -1
+  },
+  "report-again": {
+    "version": 1,
+    "step": 0,
+    "reached": 0,
+    "rule": [
+      "top",
+      "down",
+      "bottom",
+      "loop",
+      "flat"
+    ],
+    "view": "report",
+    "at": 11,
+    "paused": false,
+    "runs": 2,
+    "tested": [
+      "top",
+      "down",
+      "bottom",
+      "loop",
+      "flat"
+    ],
+    "newAt": -1,
+    "eyes": {},
+    "askAt": 0,
+    "asked": {},
+    "bonus": false,
+    "mix": {
+      "meant": "7",
+      "top": "flat",
+      "extras": []
+    },
+    "fooled": [],
+    "before": 3,
+    "guess": -1
+  },
+  "all-12": {
+    "version": 1,
+    "step": 0,
+    "reached": 0,
+    "rule": [
+      "top",
+      "long",
+      "bottom",
+      "loop"
+    ],
+    "view": "report",
+    "at": 11,
+    "paused": false,
+    "runs": 4,
+    "tested": [
+      "top",
+      "long",
+      "bottom",
+      "loop"
+    ],
+    "newAt": -1,
+    "eyes": {},
+    "askAt": 0,
+    "asked": {},
+    "bonus": false,
+    "mix": {
+      "meant": "7",
+      "top": "flat",
+      "extras": []
+    },
+    "fooled": [],
+    "before": 3,
+    "guess": -1
+  },
+  "new-before": {
+    "version": 1,
+    "step": 1,
+    "reached": 1,
+    "rule": [
+      "top",
+      "long",
+      "bottom",
+      "loop"
+    ],
+    "view": "report",
+    "at": 0,
+    "paused": false,
+    "runs": 4,
+    "tested": [
+      "top",
+      "long",
+      "bottom",
+      "loop"
+    ],
+    "newAt": -1,
+    "eyes": {},
+    "askAt": 0,
+    "asked": {},
+    "bonus": false,
+    "mix": {
+      "meant": "7",
+      "top": "flat",
+      "extras": []
+    },
+    "fooled": [],
+    "before": 3,
+    "guess": 6
+  },
+  "new-after": {
+    "version": 1,
+    "step": 1,
+    "reached": 1,
+    "rule": [
+      "top",
+      "long",
+      "bottom",
+      "loop"
+    ],
+    "view": "report",
+    "at": 0,
+    "paused": false,
+    "runs": 4,
+    "tested": [
+      "top",
+      "long",
+      "bottom",
+      "loop"
+    ],
+    "newAt": 6,
+    "eyes": {},
+    "askAt": 0,
+    "asked": {},
+    "bonus": false,
+    "mix": {
+      "meant": "7",
+      "top": "flat",
+      "extras": []
+    },
+    "fooled": [],
+    "before": 3,
+    "guess": 6
+  },
+  "eyes": {
+    "version": 1,
+    "step": 2,
+    "reached": 2,
+    "rule": [
+      "top",
+      "long",
+      "bottom",
+      "loop"
+    ],
+    "view": "report",
+    "at": 0,
+    "paused": false,
+    "runs": 4,
+    "tested": [
+      "top",
+      "long",
+      "bottom",
+      "loop"
+    ],
+    "newAt": 6,
+    "eyes": {
+      "19": true,
+      "20": false
+    },
+    "askAt": 0,
+    "asked": {},
+    "bonus": false,
+    "mix": {
+      "meant": "7",
+      "top": "flat",
+      "extras": []
+    },
+    "fooled": [],
+    "before": 3,
+    "guess": 6
+  },
+  "compare": {
+    "version": 1,
+    "step": 2,
+    "reached": 2,
+    "rule": [
+      "top",
+      "long",
+      "bottom",
+      "loop"
+    ],
+    "view": "report",
+    "at": 0,
+    "paused": false,
+    "runs": 4,
+    "tested": [
+      "top",
+      "long",
+      "bottom",
+      "loop"
+    ],
+    "newAt": 6,
+    "eyes": {
+      "19": true,
+      "20": false,
+      "21": true,
+      "22": true,
+      "23": true,
+      "24": false
+    },
+    "askAt": 0,
+    "asked": {},
+    "bonus": false,
+    "mix": {
+      "meant": "7",
+      "top": "flat",
+      "extras": []
+    },
+    "fooled": [],
+    "before": 3,
+    "guess": 6
+  },
+  "ask-start": {
+    "version": 1,
+    "step": 3,
+    "reached": 3,
+    "rule": [
+      "top",
+      "long",
+      "bottom",
+      "loop"
+    ],
+    "view": "report",
+    "at": 0,
+    "paused": false,
+    "runs": 4,
+    "tested": [
+      "top",
+      "long",
+      "bottom",
+      "loop"
+    ],
+    "newAt": 6,
+    "eyes": {
+      "19": true,
+      "20": false,
+      "21": true,
+      "22": false,
+      "23": true,
+      "24": false
+    },
+    "askAt": 1,
+    "asked": {
+      "calculator": "rules"
+    },
+    "bonus": false,
+    "mix": {
+      "meant": "7",
+      "top": "flat",
+      "extras": []
+    },
+    "fooled": [],
+    "before": 3,
+    "guess": 6
+  },
+  "ask": {
+    "version": 1,
+    "step": 3,
+    "reached": 3,
+    "rule": [
+      "top",
+      "long",
+      "bottom",
+      "loop"
+    ],
+    "view": "report",
+    "at": 0,
+    "paused": false,
+    "runs": 4,
+    "tested": [
+      "top",
+      "long",
+      "bottom",
+      "loop"
+    ],
+    "newAt": 6,
+    "eyes": {
+      "19": true,
+      "20": false,
+      "21": true,
+      "22": false,
+      "23": true,
+      "24": false
+    },
+    "askAt": 1,
+    "asked": {
+      "calculator": "rules",
+      "faces": "examples"
+    },
+    "bonus": false,
+    "mix": {
+      "meant": "7",
+      "top": "flat",
+      "extras": []
+    },
+    "fooled": [],
+    "before": 3,
+    "guess": 6
+  },
+  "ask-wrong": {
+    "version": 1,
+    "step": 3,
+    "reached": 3,
+    "rule": [
+      "top",
+      "long",
+      "bottom",
+      "loop"
+    ],
+    "view": "report",
+    "at": 0,
+    "paused": false,
+    "runs": 4,
+    "tested": [
+      "top",
+      "long",
+      "bottom",
+      "loop"
+    ],
+    "newAt": 6,
+    "eyes": {
+      "19": true,
+      "20": false,
+      "21": true,
+      "22": false,
+      "23": true,
+      "24": false
+    },
+    "askAt": 2,
+    "asked": {
+      "calculator": "rules",
+      "faces": "examples",
+      "lift": "examples"
+    },
+    "bonus": false,
+    "mix": {
+      "meant": "7",
+      "top": "flat",
+      "extras": []
+    },
+    "fooled": [],
+    "before": 3,
+    "guess": 6
+  },
+  "finish": {
+    "version": 1,
+    "step": 4,
+    "reached": 4,
+    "rule": [
+      "top",
+      "long",
+      "bottom",
+      "loop"
+    ],
+    "view": "report",
+    "at": 0,
+    "paused": false,
+    "runs": 4,
+    "tested": [
+      "top",
+      "long",
+      "bottom",
+      "loop"
+    ],
+    "newAt": 6,
+    "eyes": {
+      "19": true,
+      "20": false,
+      "21": true,
+      "22": false,
+      "23": true,
+      "24": false
+    },
+    "askAt": 4,
+    "asked": {
+      "calculator": "rules",
+      "faces": "examples",
+      "lift": "rules",
+      "flower": "examples",
+      "washing": "rules"
+    },
+    "bonus": false,
+    "mix": {
+      "meant": "7",
+      "top": "flat",
+      "extras": []
+    },
+    "fooled": [],
+    "before": 3,
+    "guess": 6
+  },
+  "bonus": {
+    "version": 1,
+    "step": 4,
+    "reached": 4,
+    "rule": [
+      "top",
+      "long",
+      "bottom",
+      "loop"
+    ],
+    "view": "report",
+    "at": 0,
+    "paused": false,
+    "runs": 4,
+    "tested": [
+      "top",
+      "long",
+      "bottom",
+      "loop"
+    ],
+    "newAt": 6,
+    "eyes": {
+      "19": true,
+      "20": false,
+      "21": true,
+      "22": false,
+      "23": true,
+      "24": false
+    },
+    "askAt": 4,
+    "asked": {
+      "calculator": "rules",
+      "faces": "examples",
+      "lift": "rules",
+      "flower": "examples",
+      "washing": "rules"
+    },
+    "bonus": true,
+    "mix": {
+      "meant": "7",
+      "top": "short",
+      "extras": [
+        "mid"
+      ]
+    },
+    "fooled": [
+      "7-short",
+      "7-short-mid"
+    ],
+    "before": 3,
+    "guess": 6
+  }
+}
