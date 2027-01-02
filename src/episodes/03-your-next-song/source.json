@@ -1,0 +1,10 @@
+{
+  "number": 3,
+  "slug": "03-your-next-song",
+  "season": 1,
+  "title": "AI, Machine Learning, Deep Learning & Generative AI",
+  "idea": "AI is a computer doing a job that normally needs human intelligence. Machine learning is AI that learns from examples, deep learning is machine learning with many layers, and generative AI makes something new.",
+  "activity": { "name": "Pick the right AI" },
+  "youtubeId": "",
+  "synced": { "from": "video-engine@9297b03+dirty", "at": "2027-01-02T11:45:33.622Z" }
+}
